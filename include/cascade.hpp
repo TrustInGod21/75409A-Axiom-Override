@@ -1,4 +1,3 @@
-
 #pragma once
 
 namespace cascade {
@@ -17,5 +16,8 @@ namespace cascade {
 
     // Get rotation sensor position
     double getPosition();
+
+    // Reset rotation sensor position
+    void resetPosition();
 
 }

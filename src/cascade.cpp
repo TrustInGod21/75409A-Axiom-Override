@@ -5,17 +5,23 @@
 const int CASCADE_UP_SPEED = 127; // speed for moving the cascade up
 const int CASCADE_DOWN_SPEED = -127; // speed for moving the cascade down
 
-// Initialize the motors ports for the cascade lift
-constexpr int LEFT_CASCADE_MOTOR = 4; // Left 11W Cascade Motor
-constexpr int RIGHT_CASCADE_MOTOR = -5; // Right 11W Cascade Motor
-constexpr int LEFT_SMALL_CASCADE_MOTOR = -6; // Left 5.5W Cascade Motor
-constexpr int RIGHT_SMALL_CASCADE_MOTOR = 7; // Right 5.5W Cascade Motor
+// // Initialize the motors ports for the cascade lift
+// constexpr int LEFT_CASCADE_MOTOR = 4; // Left 11W Cascade Motor
+// constexpr int RIGHT_CASCADE_MOTOR = -5; // Right 11W Cascade Motor
+// constexpr int LEFT_SMALL_CASCADE_MOTOR = -7; // Left 5.5W Cascade Motor
+// constexpr int RIGHT_SMALL_CASCADE_MOTOR = 6; // Right 5.5W Cascade Motor
+
+// Rotation sensor port for the cascade lift
+constexpr int CASCADE_ROTATION_SENSOR_PORT = 8; // Rotation sensor port
 
 // Defining the motors for the cascade lift
-pros::Motor leftCascadeMotor(LEFT_CASCADE_MOTOR, pros::MotorGears::green); // Left 11W Cascade Motor
-pros::Motor rightCascadeMotor(RIGHT_CASCADE_MOTOR, pros::MotorGears::green); // Right 11W Cascade Motor
-pros::Motor leftSmallCascadeMotor(LEFT_SMALL_CASCADE_MOTOR, pros::MotorGears::green); // Left 5.5W Cascade Motor
-pros::Motor rightSmallCascadeMotor(RIGHT_SMALL_CASCADE_MOTOR, pros::MotorGears::green); // Right 5.5W Cascade Motor
+pros::Motor leftCascadeMotor(4, pros::MotorGears::green); // Left 11W Cascade Motor
+pros::Motor rightCascadeMotor(-5, pros::MotorGears::green); // Right 11W Cascade Motor
+pros::Motor leftSmallCascadeMotor(-7, pros::MotorGears::green); // Left 5.5W Cascade Motor
+pros::Motor rightSmallCascadeMotor(6, pros::MotorGears::green); // Right 5.5W Cascade Motor
+
+// Rotation sensor
+pros::Rotation cascadeRotationSensor(CASCADE_ROTATION_SENSOR_PORT); 
 
 
 namespace cascade 
@@ -28,6 +34,7 @@ namespace cascade
         rightCascadeMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
         leftSmallCascadeMotor.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
         rightSmallCascadeMotor.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+        cascadeRotationSensor.reset_position(); // Reset the rotation sensor position to zero
     }
 
     void moveUp() 
@@ -59,8 +66,14 @@ namespace cascade
 
     double getPosition() 
     {
-        // Return the average position of the cascade lift motors
-        return (leftCascadeMotor.get_position() + rightCascadeMotor.get_position() +
-                leftSmallCascadeMotor.get_position() + rightSmallCascadeMotor.get_position()) / 4.0;
+        // Get data from the rotation sensor in centidegrees (1 degree = 10 centidegrees)
+        double position = cascadeRotationSensor.get_position();
+        return position / 100.0;
+    }
+    
+    void resetPosition() 
+    {
+        // Reset the rotation sensor position to zero
+        cascadeRotationSensor.reset_position();
     }
 }

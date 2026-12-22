@@ -6,6 +6,7 @@
 #include "cascade.hpp"
 #include "toggle.hpp"
 #include "pros/motor_group.hpp"
+#include "claw.hpp"
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -20,6 +21,7 @@ void initialize() {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
     cascade::initialize(); // initialize cascade lift
+	claw::initialize();
     // print position to brain screen
     pros::Task screen_task([&]() {
         while (true) {
@@ -27,6 +29,8 @@ void initialize() {
             pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
             pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+			pros::lcd::print(3, "Cascade Position: %.2f", cascade::getPosition()); // cascade position
+
             // delay to save resources
             pros::delay(20);
         }
@@ -87,7 +91,9 @@ void opcontrol() {
 
 		pros::delay(20);
 
-		// Cascade lift control
+		/*
+		---------------------CASCADE CONTROLS---------------------
+		*/
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
 			cascade::moveDown();
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -96,12 +102,27 @@ void opcontrol() {
 			cascade::stop();
 		}
 
-		// Toggle button
-		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+		/*
+		---------------------TOGGLE CONTROLS---------------------
+		*/
+		while (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
 			toggle::moveFoward();
-		} else {
-			toggle::stopToggle();
-			
+		}
+
+		/*
+		---------------------CLAW CONTROLS---------------------
+		*/
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) 
+		{
+			claw::open();
+		}
+		else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) 
+		{
+			claw::intake();
+		}
+		else 
+		{
+			claw::stop();
 		}
 	}
 }
