@@ -16,8 +16,8 @@ constexpr int CASCADE_ROTATION_SENSOR_PORT = 8; // Rotation sensor port
 
 // Defining the motors for the cascade lift
 pros::Motor leftCascadeMotor(4, pros::MotorGears::green); // Left 11W Cascade Motor
-pros::Motor rightCascadeMotor(-5, pros::MotorGears::green); // Right 11W Cascade Motor
-pros::Motor leftSmallCascadeMotor(-7, pros::MotorGears::green); // Left 5.5W Cascade Motor
+pros::Motor rightCascadeMotor(5, pros::MotorGears::green); // Right 11W Cascade Motor
+pros::Motor leftSmallCascadeMotor(7, pros::MotorGears::green); // Left 5.5W Cascade Motor
 pros::Motor rightSmallCascadeMotor(6, pros::MotorGears::green); // Right 5.5W Cascade Motor
 
 // Rotation sensor
@@ -41,18 +41,18 @@ namespace cascade
     {
         // Move the cascade lift up by setting the motors to a positive speed
         leftCascadeMotor.move_velocity(CASCADE_UP_SPEED);
-        rightCascadeMotor.move_velocity(CASCADE_UP_SPEED);
+        rightCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
         leftSmallCascadeMotor.move_velocity(CASCADE_UP_SPEED);
-        rightSmallCascadeMotor.move_velocity(CASCADE_UP_SPEED);
+        rightSmallCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
     }
 
     void moveDown() 
     {
         // Move the cascade lift down by setting the motors to a negative speed
         leftCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
-        rightCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
+        rightCascadeMotor.move_velocity(CASCADE_UP_SPEED);
         leftSmallCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
-        rightSmallCascadeMotor.move_velocity(CASCADE_DOWN_SPEED);
+        rightSmallCascadeMotor.move_velocity(CASCADE_UP_SPEED);
     }
 
     void stop() 
