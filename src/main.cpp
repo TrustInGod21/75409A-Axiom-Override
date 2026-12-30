@@ -66,7 +66,12 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void autonomous() {
+	chassis.setPose(0, 0, 0); // reset the robot's position to (0, 0) with a heading of 0 degrees
+
+	// Moves the robot foward 10 inches
+	chassis.moveToPoint(0, 10, 99999);
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
